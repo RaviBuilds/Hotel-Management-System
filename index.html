@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitality Cloud PMS — Solution Architecture Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="6" fill="#0EA5E9"/>
+                    <path d="M7 14h14M14 7v14M9 9l10 10M19 9L9 19" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Cloud PMS</span>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#hero" class="nav-link active" data-section="hero">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                <span>Overview</span></a></li>
+            <li><a href="#executive-summary" class="nav-link" data-section="executive-summary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                <span>Executive Summary</span></a></li>
+            <li><a href="#business-understanding" class="nav-link" data-section="business-understanding">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                <span>Business Understanding</span></a></li>
+            <li><a href="#deployment-models" class="nav-link" data-section="deployment-models">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                <span>Deployment Models</span></a></li>
+            <li><a href="#platform-architecture" class="nav-link" data-section="platform-architecture">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+                <span>Platform Architecture</span></a></li>
+            <li><a href="#user-hierarchy" class="nav-link" data-section="user-hierarchy">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                <span>User Hierarchy</span></a></li>
+            <li><a href="#dashboard-architecture" class="nav-link" data-section="dashboard-architecture">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                <span>Dashboard Architecture</span></a></li>
+            <li><a href="#core-modules" class="nav-link" data-section="core-modules">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                <span>Core Modules</span></a></li>
+            <li><a href="#workflows" class="nav-link" data-section="workflows">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Workflows</span></a></li>
+            <li><a href="#database-overview" class="nav-link" data-section="database-overview">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <span>Database Overview</span></a></li>
+            <li><a href="#external-integrations" class="nav-link" data-section="external-integrations">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>External Integrations</span></a></li>
+            <li><a href="#technology-stack" class="nav-link" data-section="technology-stack">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Technology Stack</span></a></li>
+            <li><a href="#security" class="nav-link" data-section="security">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Security</span></a></li>
+            <li><a href="#nfr" class="nav-link" data-section="nfr">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Non Functional Req.</span></a></li>
+            <li><a href="#roadmap" class="nav-link" data-section="roadmap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Roadmap</span></a></li>
+            <li><a href="#future-enhancements" class="nav-link" data-section="future-enhancements">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Future Enhancements</span></a></li>
+            <li><a href="#open-questions" class="nav-link" data-section="open-questions">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Open Questions</span></a></li>
+            <li><a href="#about" class="nav-link" data-section="about">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>About</span></a></li>
+        </ul>
+    </nav>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- SECTION: Hero -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg">
+                <div class="hero-gradient"></div>
+                <div class="hero-pattern"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                    <span>Solution Architecture Proposal v1.0</span>
+                </div>
+                <h1 class="hero-title">Hospitality Cloud PMS</h1>
+                <p class="hero-subtitle">Enterprise Solution Architecture Proposal</p>
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Prepared For</span>
+                        <span class="meta-value">Prakash</span>
+                    </div>
+                    <div class="hero-meta-divider"></div>
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Prepared By</span>
+                        <span class="meta-value">Ravindra Kamble</span>
+                    </div>
+                    <div class="hero-meta-divider"></div>
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Version</span>
+                        <span class="meta-value">1.0</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#executive-summary" class="btn btn-primary">Executive Summary</a>
+                    <a href="#platform-architecture" class="btn btn-secondary">Explore Architecture</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                    </div>
+                    <span class="stat-label">Cloud Ready</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <span class="stat-label">Multi Property</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </div>
+                    <span class="stat-label">Restaurant</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </div>
+                    <span class="stat-label">Guest App</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <span class="stat-label">Scalable</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <span class="stat-label">Secure</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Executive Summary -->
+        <section class="section" id="executive-summary">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Executive Summary</h2>
+                <p class="section-subtitle">A comprehensive cloud-native platform transforming hospitality operations</p>
+            </div>
+            <div class="section-content">
+                <div class="summary-grid">
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(14,165,233,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                        </div>
+                        <h3>Cloud PMS Platform</h3>
+                        <p>A fully cloud-native Property Management System designed to replace legacy on-premise solutions with a modern, scalable, and accessible platform available from any device, anywhere.</p>
+                    </div>
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(20,184,166,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <h3>Digital Transformation</h3>
+                        <p>End-to-end digitization of all hotel operations — from front desk check-in to housekeeping workflows, restaurant management to inventory control — eliminating manual processes and paper-based systems.</p>
+                    </div>
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(16,185,129,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <h3>Hotel Operations</h3>
+                        <p>Centralized management of room inventory, reservations, guest profiles, billing, and staff coordination — providing real-time visibility into property performance across all departments.</p>
+                    </div>
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(245,158,11,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h3>Guest Experience</h3>
+                        <p>A dedicated guest portal and mobile application enabling self-service bookings, digital check-in, room service ordering, and real-time communication with hotel staff throughout their stay.</p>
+                    </div>
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(239,68,68,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                        </div>
+                        <h3>Restaurant & Inventory</h3>
+                        <p>Complete restaurant management with QR-based digital menus, kitchen display systems, table management, and integrated inventory tracking with automated purchase order generation.</p>
+                    </div>
+                    <div class="summary-card fade-in">
+                        <div class="summary-icon" style="background: rgba(139,92,246,0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                        </div>
+                        <h3>Analytics & Business Intelligence</h3>
+                        <p>Real-time dashboards, occupancy analytics, revenue reporting, and predictive insights powered by AI — enabling data-driven decision making across all levels of hotel management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Business Understanding -->
+        <section class="section" id="business-understanding">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Business Understanding</h2>
+                <p class="section-subtitle">Core operational domains addressed by the platform</p>
+            </div>
+            <div class="section-content">
+                <div class="business-grid">
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <h4>Property Management</h4>
+                        <p>Multi-property configuration, room types, floor plans, building management, and real-time room status tracking.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <h4>Reservation</h4>
+                        <p>Online and walk-in booking management, availability calendars, rate plans, and channel manager integration.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h4>Guest Experience</h4>
+                        <p>Guest profiles, preferences, loyalty programs, feedback collection, and personalized communication workflows.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                        </div>
+                        <h4>Restaurant</h4>
+                        <p>Table management, digital menus, order processing, kitchen display, and integrated billing for dine-in and room service.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                        </div>
+                        <h4>Inventory</h4>
+                        <p>Stock management, supplier relations, purchase orders, consumption tracking, and automated reorder alerts for all departments.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h4>Housekeeping</h4>
+                        <p>Room cleaning schedules, staff assignment, inspection workflows, minibar tracking, and real-time status updates.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <h4>Maintenance</h4>
+                        <p>Preventive and corrective maintenance scheduling, work orders, asset tracking, and vendor management for property upkeep.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <h4>Billing</h4>
+                        <p>Unified billing across rooms, restaurant, and services with multi-currency support, tax configuration, and payment gateway integration.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <h4>Reports</h4>
+                        <p>Comprehensive financial, operational, and occupancy reports with export capabilities, scheduled delivery, and custom report builder.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </div>
+                        <h4>Analytics</h4>
+                        <p>Real-time dashboards with KPIs, trend analysis, revenue management metrics, and AI-powered forecasting for strategic decision-making.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                        </div>
+                        <h4>CRM</h4>
+                        <p>Guest relationship management with segmentation, campaign automation, loyalty tiers, and lifetime value tracking across all touchpoints.</p>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        </div>
+                        <h4>Notifications</h4>
+                        <p>Multi-channel notification engine supporting email, SMS, push notifications, and WhatsApp for guests, staff, and management alerts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Deployment Models -->
+        <section class="section" id="deployment-models">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Deployment Models</h2>
+                <p class="section-subtitle">Two deployment strategies tailored to different business requirements</p>
+            </div>
+            <div class="section-content">
+                <div class="deployment-grid">
+                    <div class="deployment-card fade-in">
+                        <div class="deployment-card-header">
+                            <span class="deployment-badge">Option A</span>
+                            <h3>Enterprise Hotel Chain</h3>
+                            <p>Dedicated infrastructure for a single hotel chain with multiple properties</p>
+                        </div>
+                        <div class="deployment-diagram">
+                            <div class="diagram-node diagram-node-primary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                                <span>Head Office</span>
+                            </div>
+                            <div class="diagram-connector"></div>
+                            <div class="diagram-branches">
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Hotel A</span>
+                                </div>
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Hotel B</span>
+                                </div>
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Hotel C</span>
+                                </div>
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Hotel D</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deployment-card fade-in">
+                        <div class="deployment-card-header">
+                            <span class="deployment-badge deployment-badge-alt">Option B</span>
+                            <h3>Multi-Tenant SaaS</h3>
+                            <p>Shared platform infrastructure serving multiple independent hotel businesses</p>
+                        </div>
+                        <div class="deployment-diagram">
+                            <div class="diagram-node diagram-node-primary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                                <span>Platform</span>
+                            </div>
+                            <div class="diagram-connector"></div>
+                            <div class="diagram-branches">
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Tenant A</span>
+                                    <div class="tenant-details">Hotels · Users · Guests · Reservations</div>
+                                </div>
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Tenant B</span>
+                                    <div class="tenant-details">Hotels · Users · Guests · Reservations</div>
+                                </div>
+                                <div class="diagram-node diagram-node-secondary">
+                                    <span>Tenant C</span>
+                                    <div class="tenant-details">Hotels · Users · Guests · Reservations</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Platform Architecture -->
+        <section class="section" id="platform-architecture">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Platform Architecture</h2>
+                <p class="section-subtitle">Layered architecture providing separation of concerns and scalability</p>
+            </div>
+            <div class="section-content">
+                <div class="architecture-diagram fade-in">
+                    <div class="arch-layer arch-layer-top">
+                        <div class="arch-layer-label">Client Layer</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node">Web App</div>
+                            <div class="arch-node">Mobile App</div>
+                            <div class="arch-node">Guest Portal</div>
+                        </div>
+                    </div>
+                    <div class="arch-connector-vertical"></div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-label">API Gateway</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node arch-node-accent">Authentication</div>
+                            <div class="arch-node arch-node-accent">Rate Limiting</div>
+                            <div class="arch-node arch-node-accent">Load Balancer</div>
+                        </div>
+                    </div>
+                    <div class="arch-connector-vertical"></div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-label">Service Layer</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node">Hotel Operations</div>
+                            <div class="arch-node">Restaurant</div>
+                            <div class="arch-node">Inventory</div>
+                            <div class="arch-node">Housekeeping</div>
+                        </div>
+                    </div>
+                    <div class="arch-connector-vertical"></div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-label">Shared Services</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node arch-node-secondary">Notifications</div>
+                            <div class="arch-node arch-node-secondary">File Storage</div>
+                            <div class="arch-node arch-node-secondary">Search</div>
+                            <div class="arch-node arch-node-secondary">Analytics</div>
+                        </div>
+                    </div>
+                    <div class="arch-connector-vertical"></div>
+                    <div class="arch-layer arch-layer-bottom">
+                        <div class="arch-layer-label">Data Layer</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node arch-node-data">PostgreSQL</div>
+                            <div class="arch-node arch-node-data">Redis Cache</div>
+                            <div class="arch-node arch-node-data">Object Storage</div>
+                        </div>
+                    </div>
+                    <div class="arch-connector-vertical"></div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-label">External APIs</div>
+                        <div class="arch-layer-nodes">
+                            <div class="arch-node arch-node-external">Payment</div>
+                            <div class="arch-node arch-node-external">Email/SMS</div>
+                            <div class="arch-node arch-node-external">Maps</div>
+                            <div class="arch-node arch-node-external">OTA Channels</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: User Hierarchy -->
+        <section class="section" id="user-hierarchy">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2 class="section-title">User Hierarchy</h2>
+                <p class="section-subtitle">Role-based access control with multi-level organizational structure</p>
+            </div>
+            <div class="section-content">
+                <div class="hierarchy-tree fade-in">
+                    <div class="hierarchy-level hierarchy-level-1">
+                        <div class="hierarchy-node hierarchy-node-root">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Platform Admin</span>
+                        </div>
+                    </div>
+                    <div class="hierarchy-connector-down"></div>
+                    <div class="hierarchy-level hierarchy-level-2">
+                        <div class="hierarchy-node hierarchy-node-owner">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                            <span>Hotel Owner</span>
+                        </div>
+                    </div>
+                    <div class="hierarchy-connector-down"></div>
+                    <div class="hierarchy-level hierarchy-level-3">
+                        <div class="hierarchy-node">
+                            <span>Managers</span>
+                        </div>
+                    </div>
+                    <div class="hierarchy-connector-down"></div>
+                    <div class="hierarchy-level hierarchy-level-4">
+                        <div class="hierarchy-node">Reception</div>
+                        <div class="hierarchy-node">Restaurant</div>
+                        <div class="hierarchy-node">Inventory</div>
+                        <div class="hierarchy-node">Housekeeping</div>
+                        <div class="hierarchy-node">Finance</div>
+                    </div>
+                    <div class="hierarchy-connector-down"></div>
+                    <div class="hierarchy-level hierarchy-level-5">
+                        <div class="hierarchy-node">
+                            <span>Staff</span>
+                        </div>
+                    </div>
+                    <div class="hierarchy-connector-down"></div>
+                    <div class="hierarchy-level hierarchy-level-6">
+                        <div class="hierarchy-node hierarchy-node-guest">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Dashboard Architecture -->
+        <section class="section" id="dashboard-architecture">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2 class="section-title">Dashboard Architecture</h2>
+                <p class="section-subtitle">Domain-specific dashboards serving different user roles and responsibilities</p>
+            </div>
+            <div class="section-content">
+                <div class="dashboard-grid fade-in">
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">admin.hotel.com</div>
+                        <h4>Admin Dashboard</h4>
+                        <p>Platform-wide configuration, tenant management, system monitoring, and global analytics.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">operations.hotel.com</div>
+                        <h4>Operations Dashboard</h4>
+                        <p>Front desk, reservations, check-in/out, room assignments, and guest management.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">restaurant.hotel.com</div>
+                        <h4>Restaurant Dashboard</h4>
+                        <p>Table management, order processing, kitchen display, menu configuration, and billing.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">inventory.hotel.com</div>
+                        <h4>Inventory Dashboard</h4>
+                        <p>Stock levels, purchase orders, supplier management, consumption tracking, and alerts.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">guest.hotel.com</div>
+                        <h4>Guest Portal</h4>
+                        <p>Self-service booking, check-in, room service, feedback, and account management.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-url">Mobile App</div>
+                        <h4>Guest Mobile App</h4>
+                        <p>Native iOS and Android experience for guests with push notifications and digital keys.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Core Modules -->
+        <section class="section" id="core-modules">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2 class="section-title">Core Modules</h2>
+                <p class="section-subtitle">Modular platform components designed for independent scaling and deployment</p>
+            </div>
+            <div class="section-content">
+                <div class="modules-grid">
+                    <div class="module-card fade-in">
+                        <div class="module-number">01</div>
+                        <h4>Property Management</h4>
+                        <p>Buildings, floors, rooms, room types, amenities, pricing rules, and seasonal rate configurations.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">02</div>
+                        <h4>Reservation System</h4>
+                        <p>Real-time availability, multi-channel bookings, group reservations, waitlists, and automated confirmations.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">03</div>
+                        <h4>Restaurant</h4>
+                        <p>Digital menus, POS integration, kitchen management, table reservations, and multi-outlet support.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">04</div>
+                        <h4>Inventory</h4>
+                        <p>Warehouse management, stock tracking, vendor management, purchase automation, and consumption analytics.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">05</div>
+                        <h4>Housekeeping</h4>
+                        <p>Cleaning schedules, task assignment, inspection checklists, laundry tracking, and minibar management.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">06</div>
+                        <h4>Maintenance</h4>
+                        <p>Work orders, preventive maintenance schedules, asset lifecycle tracking, and vendor coordination.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">07</div>
+                        <h4>Guest Portal</h4>
+                        <p>Self-service booking, profile management, digital check-in, service requests, and feedback submission.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">08</div>
+                        <h4>Billing & Invoicing</h4>
+                        <p>Folio management, split billing, tax computation, payment processing, and automated invoice generation.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">09</div>
+                        <h4>Reports & Analytics</h4>
+                        <p>Occupancy reports, revenue analysis, department performance, custom dashboards, and scheduled exports.</p>
+                    </div>
+                    <div class="module-card fade-in">
+                        <div class="module-number">10</div>
+                        <h4>CRM</h4>
+                        <p>Guest segmentation, campaign management, loyalty programs, feedback analysis, and lifetime value tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Workflows -->
+        <section class="section" id="workflows">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2 class="section-title">Workflows</h2>
+                <p class="section-subtitle">End-to-end process flows across all operational domains</p>
+            </div>
+            <div class="section-content">
+                <div class="workflow-container">
+                    <!-- Booking Flow -->
+                    <div class="workflow-block fade-in">
+                        <h3 class="workflow-title">Booking Flow</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step"><span class="step-num">1</span><span>Search</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">2</span><span>Availability</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">3</span><span>Booking</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">4</span><span>Payment</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">5</span><span>Confirmation</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">6</span><span>Check-in</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">7</span><span>Stay</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">8</span><span>Checkout</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">9</span><span>Invoice</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">10</span><span>Feedback</span></div>
+                        </div>
+                    </div>
+                    <!-- Restaurant Flow -->
+                    <div class="workflow-block fade-in">
+                        <h3 class="workflow-title">Restaurant Flow</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step"><span class="step-num">1</span><span>QR Menu</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">2</span><span>Order</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">3</span><span>Kitchen</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">4</span><span>Preparing</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">5</span><span>Ready</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">6</span><span>Delivered</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">7</span><span>Payment</span></div>
+                        </div>
+                    </div>
+                    <!-- Housekeeping Flow -->
+                    <div class="workflow-block fade-in">
+                        <h3 class="workflow-title">Housekeeping Flow</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step"><span class="step-num">1</span><span>Checkout</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">2</span><span>Dirty</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">3</span><span>Assign</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">4</span><span>Cleaning</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">5</span><span>Inspection</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">6</span><span>Available</span></div>
+                        </div>
+                    </div>
+                    <!-- Inventory Flow -->
+                    <div class="workflow-block fade-in">
+                        <h3 class="workflow-title">Inventory Flow</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step"><span class="step-num">1</span><span>Purchase</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">2</span><span>Warehouse</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">3</span><span>Kitchen</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">4</span><span>Consumption</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">5</span><span>Reorder</span></div>
+                        </div>
+                    </div>
+                    <!-- Guest Journey -->
+                    <div class="workflow-block fade-in">
+                        <h3 class="workflow-title">Guest Journey</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step"><span class="step-num">1</span><span>Register</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">2</span><span>Booking</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">3</span><span>Arrival</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">4</span><span>Stay</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">5</span><span>Food</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">6</span><span>Services</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">7</span><span>Checkout</span></div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step"><span class="step-num">8</span><span>Review</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Database Overview -->
+        <section class="section" id="database-overview">
+            <div class="section-header">
+                <span class="section-number">09</span>
+                <h2 class="section-title">Database Overview</h2>
+                <p class="section-subtitle">Core entity relationships powering the platform data model</p>
+            </div>
+            <div class="section-content">
+                <div class="database-grid fade-in">
+                    <div class="db-entity">
+                        <div class="db-entity-header">Hotels</div>
+                        <div class="db-entity-fields">id, name, address, settings, owner_id</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Rooms</div>
+                        <div class="db-entity-fields">id, hotel_id, floor, type, status, price</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Guests</div>
+                        <div class="db-entity-fields">id, name, email, phone, preferences</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Bookings</div>
+                        <div class="db-entity-fields">id, guest_id, room_id, check_in, check_out</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Invoices</div>
+                        <div class="db-entity-fields">id, booking_id, amount, tax, status</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Payments</div>
+                        <div class="db-entity-fields">id, invoice_id, method, amount, gateway</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Restaurant Orders</div>
+                        <div class="db-entity-fields">id, guest_id, table_id, items, status</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Inventory</div>
+                        <div class="db-entity-fields">id, item, quantity, supplier_id, reorder_level</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Suppliers</div>
+                        <div class="db-entity-fields">id, name, contact, category, rating</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Employees</div>
+                        <div class="db-entity-fields">id, name, role, department_id, hotel_id</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Departments</div>
+                        <div class="db-entity-fields">id, name, hotel_id, manager_id</div>
+                    </div>
+                    <div class="db-entity">
+                        <div class="db-entity-header">Housekeeping</div>
+                        <div class="db-entity-fields">id, room_id, staff_id, status, inspected_by</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: External Integrations -->
+        <section class="section" id="external-integrations">
+            <div class="section-header">
+                <span class="section-number">10</span>
+                <h2 class="section-title">External Integrations</h2>
+                <p class="section-subtitle">Third-party services and APIs extending platform capabilities</p>
+            </div>
+            <div class="section-content">
+                <div class="integrations-grid">
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Authentication</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Supabase Auth</span>
+                            <span class="integration-chip">Google</span>
+                            <span class="integration-chip">Apple</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Payments</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Stripe</span>
+                            <span class="integration-chip">Razorpay</span>
+                            <span class="integration-chip">PayPal</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Communication</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Resend</span>
+                            <span class="integration-chip">Twilio</span>
+                            <span class="integration-chip">WhatsApp</span>
+                            <span class="integration-chip">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Maps</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Google Maps</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">OCR</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Google Vision</span>
+                            <span class="integration-chip">AWS Textract</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Accounting</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">QuickBooks</span>
+                            <span class="integration-chip">Zoho Books</span>
+                            <span class="integration-chip">Xero</span>
+                            <span class="integration-chip">Tally</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Channel Manager</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Booking.com</span>
+                            <span class="integration-chip">Expedia</span>
+                            <span class="integration-chip">Agoda</span>
+                            <span class="integration-chip">Airbnb</span>
+                            <span class="integration-chip">Hotels.com</span>
+                            <span class="integration-chip">Trip.com</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">AI</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">OpenAI</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Monitoring</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">Sentry</span>
+                        </div>
+                    </div>
+                    <div class="integration-group fade-in">
+                        <h4 class="integration-group-title">Analytics</h4>
+                        <div class="integration-items">
+                            <span class="integration-chip">PostHog</span>
+                            <span class="integration-chip">Google Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Technology Stack -->
+        <section class="section" id="technology-stack">
+            <div class="section-header">
+                <span class="section-number">11</span>
+                <h2 class="section-title">Technology Stack</h2>
+                <p class="section-subtitle">Modern, battle-tested technologies powering the platform</p>
+            </div>
+            <div class="section-content">
+                <div class="tech-grid">
+                    <div class="tech-group fade-in">
+                        <h4 class="tech-group-title">Frontend</h4>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#F59E0B"></span>HTML5
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#0EA5E9"></span>CSS3
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#EAB308"></span>JavaScript
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tech-group fade-in">
+                        <h4 class="tech-group-title">Backend (Recommended)</h4>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#fff"></span>Next.js
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#3ECF8E"></span>Supabase
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#336791"></span>PostgreSQL
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#0EA5E9"></span>Capacitor
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#DC382D"></span>Redis
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#14B8A6"></span>Trigger.dev
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tech-group fade-in">
+                        <h4 class="tech-group-title">Deployment</h4>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#fff"></span>GitHub Pages
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-dot" style="background:#fff"></span>Vercel
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Security -->
+        <section class="section" id="security">
+            <div class="section-header">
+                <span class="section-number">12</span>
+                <h2 class="section-title">Security</h2>
+                <p class="section-subtitle">Enterprise-grade security measures protecting data and access</p>
+            </div>
+            <div class="section-content">
+                <div class="security-grid">
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                        </div>
+                        <h4>RBAC</h4>
+                        <p>Role-Based Access Control with granular permissions at property, department, and feature levels.</p>
+                    </div>
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <h4>Audit Logs</h4>
+                        <p>Comprehensive activity logging for all user actions with immutable audit trails and reporting.</p>
+                    </div>
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        </div>
+                        <h4>JWT & Encryption</h4>
+                        <p>Token-based authentication with AES-256 encryption for data at rest and TLS 1.3 in transit.</p>
+                    </div>
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+                        </div>
+                        <h4>Daily Backup</h4>
+                        <p>Automated daily backups with point-in-time recovery, geo-redundant storage, and disaster recovery plans.</p>
+                    </div>
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h4>Tenant Isolation</h4>
+                        <p>Complete data isolation between tenants using Row Level Security policies and schema separation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Non Functional Requirements -->
+        <section class="section" id="nfr">
+            <div class="section-header">
+                <span class="section-number">13</span>
+                <h2 class="section-title">Non-Functional Requirements</h2>
+                <p class="section-subtitle">Quality attributes ensuring platform reliability and excellence</p>
+            </div>
+            <div class="section-content">
+                <div class="nfr-grid">
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">< 200ms</div>
+                        <h4>Performance</h4>
+                        <p>API response times under 200ms at P95. Page load under 2 seconds. Optimistic UI updates for instant feedback.</p>
+                    </div>
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">99.9%</div>
+                        <h4>Availability</h4>
+                        <p>Platform uptime SLA of 99.9% with automated failover, health checks, and zero-downtime deployments.</p>
+                    </div>
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">10K+</div>
+                        <h4>Scalability</h4>
+                        <p>Support for 10,000+ concurrent users with horizontal auto-scaling, connection pooling, and CDN distribution.</p>
+                    </div>
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">SOC 2</div>
+                        <h4>Security</h4>
+                        <p>SOC 2 compliance ready with encryption, access controls, vulnerability scanning, and penetration testing.</p>
+                    </div>
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">CI/CD</div>
+                        <h4>Maintainability</h4>
+                        <p>Automated testing, code quality gates, feature flags, and modular architecture for rapid iteration cycles.</p>
+                    </div>
+                    <div class="nfr-card fade-in">
+                        <div class="nfr-metric">24/7</div>
+                        <h4>Monitoring</h4>
+                        <p>Real-time alerting with Sentry, structured logging, performance tracing, and automated incident response.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Roadmap -->
+        <section class="section" id="roadmap">
+            <div class="section-header">
+                <span class="section-number">14</span>
+                <h2 class="section-title">Roadmap</h2>
+                <p class="section-subtitle">Phased delivery plan ensuring incremental value realization</p>
+            </div>
+            <div class="section-content">
+                <div class="roadmap-timeline">
+                    <div class="roadmap-phase fade-in">
+                        <div class="phase-marker phase-marker-active"></div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <span class="phase-badge">Phase 1</span>
+                                <span class="phase-duration">Foundation — 8-10 weeks</span>
+                            </div>
+                            <div class="phase-items">
+                                <span class="phase-item">Authentication & Authorization</span>
+                                <span class="phase-item">Hotel & Property Setup</span>
+                                <span class="phase-item">Room Management</span>
+                                <span class="phase-item">Booking System</span>
+                                <span class="phase-item">Billing & Invoicing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="roadmap-phase fade-in">
+                        <div class="phase-marker"></div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <span class="phase-badge phase-badge-secondary">Phase 2</span>
+                                <span class="phase-duration">Operations — 6-8 weeks</span>
+                            </div>
+                            <div class="phase-items">
+                                <span class="phase-item">Restaurant Management</span>
+                                <span class="phase-item">Inventory System</span>
+                                <span class="phase-item">Housekeeping Module</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="roadmap-phase fade-in">
+                        <div class="phase-marker"></div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <span class="phase-badge phase-badge-tertiary">Phase 3</span>
+                                <span class="phase-duration">Experience — 6-8 weeks</span>
+                            </div>
+                            <div class="phase-items">
+                                <span class="phase-item">Guest Mobile App</span>
+                                <span class="phase-item">OTA Integration</span>
+                                <span class="phase-item">CRM & Loyalty</span>
+                                <span class="phase-item">AI Features</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Future Enhancements -->
+        <section class="section" id="future-enhancements">
+            <div class="section-header">
+                <span class="section-number">15</span>
+                <h2 class="section-title">Future Enhancements</h2>
+                <p class="section-subtitle">Strategic capabilities planned for subsequent releases</p>
+            </div>
+            <div class="section-content">
+                <div class="enhancements-grid">
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">🤖</div>
+                        <h4>AI Concierge</h4>
+                        <p>Natural language guest assistant for bookings, recommendations, and service requests.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">🎙️</div>
+                        <h4>Voice Assistant</h4>
+                        <p>In-room voice control for lights, temperature, room service, and hotel information.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">📊</div>
+                        <h4>Revenue Forecasting</h4>
+                        <p>ML-powered demand prediction and revenue optimization across seasons and events.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">💰</div>
+                        <h4>Dynamic Pricing</h4>
+                        <p>Real-time rate adjustments based on demand, competition, events, and booking patterns.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">🔑</div>
+                        <h4>Digital Room Key</h4>
+                        <p>BLE-based contactless room access via guest mobile app with secure provisioning.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">🌐</div>
+                        <h4>IoT Integration</h4>
+                        <p>Smart room sensors for occupancy, energy management, and predictive maintenance alerts.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">⭐</div>
+                        <h4>Loyalty Program</h4>
+                        <p>Points-based rewards system with tier benefits, partner integrations, and gamification.</p>
+                    </div>
+                    <div class="enhancement-card fade-in">
+                        <div class="enhancement-icon">🏷️</div>
+                        <h4>White Label Platform</h4>
+                        <p>Fully customizable branding, domain, and UI theming for franchise and partner deployments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION: Open Questions -->
+        <section class="section" id="open-questions">
+            <div class="section-header">
+                <span class="section-number">16</span>
+                <h2 class="section-title">Open Questions</h2>
+                <p class="section-subtitle">Decision points requiring stakeholder input before finalizing scope</p>
+            </div>
+            <div class="section-content">
+                <div class="questions-list">
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q1</div>
+                        <div class="question-content">
+                            <h4>Single Hotel Chain or SaaS?</h4>
+                            <p>Should the platform be built as a dedicated solution for one hotel chain, or as a multi-tenant SaaS serving multiple independent hotel businesses?</p>
+                        </div>
+                    </div>
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q2</div>
+                        <div class="question-content">
+                            <h4>Multiple Properties?</h4>
+                            <p>How many properties need to be supported at launch? What is the expected growth trajectory over the next 12-24 months?</p>
+                        </div>
+                    </div>
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q3</div>
+                        <div class="question-content">
+                            <h4>OTA in MVP?</h4>
+                            <p>Should Online Travel Agency integrations (Booking.com, Expedia, etc.) be included in the initial release or deferred to Phase 3?</p>
+                        </div>
+                    </div>
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q4</div>
+                        <div class="question-content">
+                            <h4>Guest App in MVP?</h4>
+                            <p>Is the guest-facing mobile application required for launch, or can it be delivered in a subsequent phase after core operations are stable?</p>
+                        </div>
+                    </div>
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q5</div>
+                        <div class="question-content">
+                            <h4>Payment Gateway?</h4>
+                            <p>Which payment gateway is preferred for the target market? Stripe for international, Razorpay for India, or both with region-based routing?</p>
+                        </div>
+                    </div>
+                    <div class="question-card fade-in">
+                        <div class="question-number">Q6</div>
+                        <div class="question-content">
+                            <h4>Hardware Integration?</h4>
+                            <p>Are there existing POS terminals, key card systems, or IoT devices that need to be integrated with the platform?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: About -->
+        <section class="section" id="about">
+            <div class="section-header">
+                <span class="section-number">17</span>
+                <h2 class="section-title">About the Architect</h2>
+                <p class="section-subtitle">Solution design and technical leadership</p>
+            </div>
+            <div class="section-content">
+                <div class="about-card fade-in">
+                    <div class="about-avatar">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <rect width="64" height="64" rx="16" fill="#0EA5E9"/>
+                            <text x="32" y="40" text-anchor="middle" fill="white" font-size="24" font-weight="700" font-family="Inter">RK</text>
+                        </svg>
+                    </div>
+                    <div class="about-info">
+                        <h3>Ravindra Kamble</h3>
+                        <p class="about-role">Full Stack Engineer & SaaS Architect</p>
+                        <div class="about-skills">
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Supabase</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">SaaS Architecture</span>
+                            <span class="skill-tag">System Design</span>
+                        </div>
+                        <p class="about-description">Specialized in designing and building enterprise SaaS platforms with modern cloud-native architectures. Focused on delivering scalable, maintainable solutions that drive business value through technology.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                            <rect width="28" height="28" rx="6" fill="#0EA5E9"/>
+                            <path d="M7 14h14M14 7v14M9 9l10 10M19 9L9 19" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Hospitality Cloud PMS</span>
+                    </div>
+                    <p>Solution Architecture Proposal</p>
+                </div>
+                <div class="footer-right">
+                    <p>Prepared by <strong>Ravindra Kamble</strong></p>
+                    <p class="footer-date">Version 1.0 — 2026</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
